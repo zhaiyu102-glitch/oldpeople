@@ -50,11 +50,22 @@ h1,h2,h3,p{margin:0}
 .avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#F6A07B,#F26A3D);color:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:800;box-shadow:0 4px 12px rgba(242,106,61,.3)}
 .weather-strip{margin-top:14px;display:flex;align-items:center;gap:8px;font-size:15px;color:#5C5751}
 .weather-strip svg{width:19px;height:19px;color:var(--gold)}
+/* 今日活动通知条 */
+.today-notice{margin-top:14px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF4EC,#FFE9DA);border:2px solid #FBD0B6;border-radius:16px;padding:13px 14px;cursor:pointer;box-shadow:var(--shadow)}
+.today-notice .tn-bell{width:44px;height:44px;border-radius:13px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;position:relative}
+.today-notice .tn-bell svg{width:24px;height:24px}
+.today-notice .tn-bell::after{content:"";position:absolute;top:5px;right:5px;width:10px;height:10px;background:var(--danger);border-radius:50%;border:2px solid #fff}
+.today-notice .tn-txt{flex:1;min-width:0}
+.today-notice .tn-txt b{font-size:16px;color:var(--primary-dark);display:block}
+.today-notice .tn-txt p{font-size:14px;color:#7A5B48;margin-top:4px;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .safety-banner{margin:16px 0 0;background:linear-gradient(135deg,#FFF4EC,#FFEADB);border:2px solid #FBD0B6;border-radius:16px;padding:14px 15px;display:flex;gap:12px;align-items:flex-start}
 .safety-banner .sb-icon{width:36px;height:36px;flex:none;border-radius:11px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center}
 .safety-banner .sb-icon svg{width:22px;height:22px}
 .safety-banner .sb-text b{font-size:16px;color:var(--primary-dark)}
 .safety-banner .sb-text p{font-size:15px;line-height:1.6;color:#7A5B48;margin-top:3px}
+.safety-icons{display:flex;gap:8px;margin-top:9px}
+.safety-icons span{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.85);border-radius:10px;padding:5px 9px;font-size:13px;font-weight:700;color:#8A5B48}
+.safety-icons svg{width:18px;height:18px;color:var(--primary)}
 .search{margin-top:16px;background:#fff;border:2px solid var(--border);border-radius:15px;display:flex;align-items:center;gap:10px;padding:14px 15px;font-size:16px;color:#8C857E}
 .search svg{width:22px;height:22px;color:var(--muted)}
 .search .voice{margin-left:auto;background:var(--secondary-soft);color:var(--secondary);border:0;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -75,10 +86,13 @@ h1,h2,h3,p{margin:0}
 /* 活动卡 */
 .act-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden;cursor:pointer;border:2px solid transparent}
 .act-card:active{border-color:var(--primary)}
-.act-top{height:130px;position:relative;display:flex;align-items:center;justify-content:center;color:#fff}
-.act-top .src{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.95);color:#3A3632;font-size:13px;font-weight:800;padding:6px 12px;border-radius:13px}
-.act-top .safety-dot{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(46,139,122,.95);display:flex;align-items:center;justify-content:center}
+.act-top{height:130px;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}
+.act-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.act-top::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.12),transparent 40%,rgba(0,0,0,.18));z-index:2;pointer-events:none}
+.act-top .src{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.95);color:#3A3632;font-size:13px;font-weight:800;padding:6px 12px;border-radius:13px;z-index:3}
+.act-top .safety-dot{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(46,139,122,.95);display:flex;align-items:center;justify-content:center;z-index:3}
 .act-top .safety-dot svg{width:20px;height:20px}
+.act-top .big-ic{position:relative;z-index:0}
 .act-top .big-ic svg{width:56px;height:56px;opacity:.92}
 .act-body{padding:15px 16px 17px}
 .act-body h3{font-size:19px;font-weight:800;line-height:1.4}
@@ -174,6 +188,15 @@ h1,h2,h3,p{margin:0}
 .myreg .mr-info b{font-size:15px;display:block}
 .myreg .mr-info p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
 .myreg .mr-status{font-size:13px;font-weight:800;color:var(--secondary);background:var(--secondary-soft);padding:5px 10px;border-radius:10px;white-space:nowrap}
+.ended-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:13px;position:relative}
+.ended-photo{width:100%;height:110px;object-fit:cover;display:block;background:linear-gradient(135deg,#E9C9B0,#F2A07B)}
+.ended-body{padding:13px 15px 15px}
+.ended-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ended-top b{font-size:16px;font-weight:800}
+.ended-tag{font-size:12px;font-weight:800;color:var(--muted);background:#F2EEE8;padding:4px 10px;border-radius:9px;white-space:nowrap}
+.ended-body p{font-size:13px;color:var(--muted);margin-top:7px}
+.ended-eval{width:100%;margin-top:12px;background:var(--primary);color:#fff;border:0;border-radius:11px;padding:11px;font-size:15px;font-weight:800;cursor:pointer;min-height:46px}
+.ended-eval.done{background:var(--secondary)}
 .empty{text-align:center;padding:38px 16px;color:var(--muted);font-size:15px;line-height:1.8}
 .empty svg{width:52px;height:52px;color:#CFC7BD;margin-bottom:12px}
 
@@ -181,9 +204,11 @@ h1,h2,h3,p{margin:0}
 .detail-bar{display:flex;align-items:center;gap:12px;padding:4px 2px 16px}
 .detail-bar .back{width:46px;height:46px;border-radius:13px;background:#fff;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;font-size:24px;color:var(--text)}
 .detail-bar b{font-size:18px}
-.detail-cover{height:170px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
-.detail-cover svg{width:74px;height:74px;opacity:.9}
-.detail-cover .badge{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.95);color:#3A3632;font-size:14px;font-weight:800;padding:6px 13px;border-radius:12px}
+.detail-cover{height:200px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
+.detail-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.detail-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1),transparent 45%,rgba(0,0,0,.25));z-index:2;pointer-events:none}
+.detail-cover svg{width:74px;height:74px;opacity:.9;position:relative;z-index:0}
+.detail-cover .badge{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.95);color:#3A3632;font-size:14px;font-weight:800;padding:6px 13px;border-radius:12px;z-index:3}
 .detail-title{font-size:25px;font-weight:800;line-height:1.4;margin:18px 2px 8px}
 .detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 2px 18px}
 .detail-tags span{font-size:14px;background:var(--primary-soft);color:var(--primary-dark);padding:5px 11px;border-radius:10px;font-weight:700}
@@ -239,6 +264,24 @@ h1,h2,h3,p{margin:0}
 .family-member .fm-info p{font-size:13px;color:var(--muted);margin-top:3px}
 .family-member .fm-tag{font-size:12px;color:var(--secondary);background:var(--secondary-soft);padding:4px 10px;border-radius:9px;font-weight:800}
 .safety-center .list-item .li-ic{background:var(--danger-soft);color:var(--danger)}
+.org-entry{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#FFF4EC,#FFE9DA);border:2px solid #FBD9C2;border-radius:var(--radius);padding:17px;cursor:pointer;box-shadow:var(--shadow)}
+.org-entry .oe-ic{width:46px;height:46px;border-radius:13px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.org-entry .oe-txt{flex:1}
+.org-entry .oe-txt b{font-size:17px;font-weight:800;color:var(--primary-dark)}
+.org-entry .oe-txt p{font-size:13px;color:#9A6A50;margin-top:4px;line-height:1.4}
+.org-entry .oe-arrow{font-size:26px;color:var(--primary);line-height:1}
+/* 主办方入驻弹层 */
+.upload-item{border:2px dashed var(--border);border-radius:13px;padding:16px;text-align:center;background:#FDFBF8;cursor:pointer;margin-bottom:11px}
+.upload-item .ui-ic{width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.upload-item .ui-ic svg{width:24px;height:24px}
+.upload-item b{font-size:15px;display:block}
+.upload-item span{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+.upload-item.uploaded{background:var(--secondary-soft);border-color:var(--secondary)}
+.upload-item.uploaded .ui-ic{background:var(--secondary);color:#fff}
+.audit-box{background:#FFF4E3;border-radius:13px;padding:14px;margin:14px 0;font-size:14px;line-height:1.7;color:#8A5B1E}
+.audit-box b{color:#B67A18}
+.audit-box ol{margin:8px 0 0;padding-left:20px}
+.audit-box li{margin:4px 0}
 
 /* 导航 */
 .tabbar{flex:none;height:72px;background:#fff;border-top:2px solid var(--border);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
@@ -356,6 +399,7 @@ body{font-size:20px}
 .flow-extra .fe-desc{font-size:14px;color:#8A5B48;margin-top:5px;line-height:1.6}
 .flow-extra button{width:100%;margin-top:11px;background:var(--primary);color:#fff;border:0;border-radius:12px;padding:12px;font-size:17px;font-weight:800;cursor:pointer;min-height:48px}
 .flow-extra button.done{background:var(--secondary)}
+.auto-badge{margin-top:10px;display:inline-flex;align-items:center;gap:5px;background:var(--secondary);color:#fff;font-size:14px;font-weight:800;padding:7px 14px;border-radius:10px}
 .review-card{margin-top:14px;background:var(--secondary-soft);border-radius:13px;padding:14px}
 .review-card h4{font-size:17px;font-weight:800;color:#206254;margin-bottom:10px}
 .rating-stars{display:flex;gap:6px;justify-content:center;font-size:36px;line-height:1}
@@ -379,44 +423,217 @@ body{font-size:20px}
 .group-msg .gm-bubble b{font-size:13px;color:var(--primary-dark);display:block;margin-bottom:3px}
 .group-actions{display:flex;gap:10px;margin-top:16px}
 .group-actions button{flex:1;background:#F7F3ED;border:2px solid var(--border);border-radius:12px;padding:12px 6px;font-size:15px;font-weight:700;color:#5A554F;cursor:pointer;min-height:48px}
+
+/* ========== 起始页 / 注册页 ========== */
+.phone.auth-mode .tabbar,.phone.auth-mode .sos-fab{display:none}
+.screen.splash{padding:0;background:linear-gradient(170deg,#FFF6EE 0%,#FDE9D8 42%,#F8EFE6 100%)}
+.splash-inner{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:0 26px 24px;text-align:center;position:relative;overflow:hidden}
+/* 顶部光晕装饰 */
+.splash-glow{position:absolute;top:-130px;left:50%;transform:translateX(-50%);width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(242,106,61,.20) 0%,rgba(242,106,61,.07) 45%,transparent 70%);pointer-events:none;animation:glowPulse 5s ease-in-out infinite}
+.splash-glow::before{content:"";position:absolute;top:70px;left:50%;transform:translateX(-50%);width:310px;height:310px;border:1px solid rgba(242,106,61,.18);border-radius:50%}
+.splash-glow::after{content:"";position:absolute;top:110px;left:50%;transform:translateX(-50%);width:225px;height:225px;border:1px dashed rgba(242,106,61,.16);border-radius:50%;animation:spin 40s linear infinite}
+@keyframes glowPulse{0%,100%{opacity:.85;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.05)}}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.splash-top{padding-top:110px;position:relative;z-index:1;animation:fadeDown .6s ease both}
+.splash-logo{width:96px;height:96px;border-radius:28px;background:linear-gradient(135deg,#F8A97F,#F26A3D);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(242,106,61,.4),inset 0 2px 4px rgba(255,255,255,.4);margin:0 auto 18px;animation:float 4s ease-in-out infinite}
+.splash-logo svg{width:52px;height:52px}
+.splash-eyebrow{display:inline-block;font-size:13px;letter-spacing:3px;color:var(--primary);font-weight:800;border:1.5px solid rgba(242,106,61,.4);border-radius:20px;padding:4px 15px;margin-bottom:12px}
+.splash-title{font-size:40px;font-weight:900;color:var(--primary-dark);letter-spacing:6px;line-height:1.25}
+.splash-slogan{font-size:19px;color:#7A5B48;margin-top:10px;line-height:1.6;font-weight:700}
+.splash-sub{font-size:14px;color:#A0806C;margin-top:5px;line-height:1.6;letter-spacing:1px}
+/* 按钮区 */
+.splash-btns{width:100%;margin-top:auto;position:relative;z-index:1;animation:fadeUp .9s ease both}
+.splash-btns .btn-submit{font-size:20px;box-shadow:0 8px 22px rgba(242,106,61,.38)}
+.btn-ghost{width:100%;background:#fff;border:2px solid var(--primary);color:var(--primary);border-radius:15px;padding:15px;font-size:18px;font-weight:800;cursor:pointer;margin-top:12px;min-height:56px}
+.splash-badges{display:flex;justify-content:center;gap:16px;margin-top:14px;font-size:12px;color:#2A6E60}
+.splash-badges span{display:flex;align-items:center;gap:4px}
+.splash-badges svg{width:15px;height:15px}
+.screen.register{padding:18px 18px 40px}
+.reg-head{display:flex;align-items:center;gap:12px;padding:4px 2px 6px}
+.reg-head .back{width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;flex:none}
+.reg-title{font-size:27px;font-weight:800;padding:8px 2px 4px}
+.reg-sub{font-size:15px;color:var(--muted);padding:0 2px 16px;line-height:1.5}
+.reg-agree{display:flex;gap:10px;align-items:flex-start;background:var(--secondary-soft);border-radius:13px;padding:13px;margin:16px 0;font-size:15px;line-height:1.6;color:#206254;cursor:pointer}
+.reg-agree .cb-mark{width:22px;height:22px;border-radius:6px;border:2px solid var(--secondary);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.reg-agree.checked .cb-mark{background:var(--secondary)}
+.phone.huge .splash-title{font-size:44px}
+.phone.huge .splash-slogan{font-size:22px}
+.phone.huge .reg-title{font-size:31px}
+.phone.huge .btn-ghost,.phone.huge .splash-btns .btn-submit{font-size:22px}
+
+/* ========== 首页图片化 / 识别优化 ========== */
+/* 通知铃铛 */
+.bell-btn{position:relative;background:none;border:0;padding:0;cursor:pointer;color:#3A3632;display:flex;align-items:center}
+.bell-btn svg{width:20px;height:20px}
+.bell-dot{position:absolute;top:-2px;right:-2px;width:9px;height:9px;background:var(--danger);border-radius:50%;border:1.5px solid var(--bg)}
+/* 热门搜索带图标 */
+.hotwords span{display:inline-flex;align-items:center;gap:6px}
+.hw-ic{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.hw-ic svg{width:15px;height:15px}
+/* 语音按钮带图标 */
+.search .voice{display:inline-flex;align-items:center;gap:6px}
+.search .voice svg{width:19px;height:19px;color:var(--secondary)}
+/* 可点击元素的小三角 */
+.tap-arrow{color:var(--primary);font-size:20px;font-weight:800;line-height:1;flex:none}
+.act-meta .meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.act-meta .meta-row .ml{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.act-meta .meta-row .ml span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 安全提示改为精简标签 */
+.safe-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.safe-tag{font-size:13px;background:var(--secondary-soft);color:#206254;padding:5px 10px;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.safe-tag svg{width:15px;height:15px}
+/* 简化横向步骤条 */
+.quick-steps{display:flex;align-items:flex-start;justify-content:space-between;background:#fff;border-radius:var(--radius);padding:18px 12px;box-shadow:var(--shadow);margin-top:14px}
+.qs{flex:1;text-align:center;position:relative}
+.qs::after{content:"›";position:absolute;right:1px;top:12px;color:#CFC7BD;font-size:20px;font-weight:800}
+.qs:last-child::after{display:none}
+.qs .qs-ic{width:42px;height:42px;border-radius:50%;background:var(--secondary-soft);color:var(--secondary);display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.qs .qs-ic svg{width:23px;height:23px}
+.qs b{font-size:13.5px;display:block;color:var(--text);line-height:1.3}
+/* 通知列表 */
+.notif-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin-bottom:11px;box-shadow:var(--shadow)}
+.notif-item .ni-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.notif-item .ni-ic svg{width:22px;height:22px}
+.notif-item b{font-size:16px;display:block}
+.notif-item p{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.notif-item .ni-time{font-size:12px;color:var(--gold);margin-top:5px;display:block}
+/* 地点照片化 */
+.venue .v-photo{width:86px;height:86px;border-radius:14px;flex:none;object-fit:cover;background:linear-gradient(135deg,#E9C9B0,#F2A07B)}
+.sort-bar{display:flex;gap:9px;align-items:center;margin:4px 0 14px}
+.sort-bar span{font-size:14px;color:var(--muted);flex:none}
+.sort-btn{padding:8px 14px;border-radius:18px;border:2px solid var(--border);background:#fff;font-size:14px;font-weight:700;color:#6A645E;cursor:pointer}
+.sort-btn.on{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.group-title{font-size:17px;font-weight:800;margin:20px 2px 10px;display:flex;align-items:center;gap:8px}
+.group-title::before{content:"";width:5px;height:18px;background:var(--primary);border-radius:3px}
+/* 合作机构 */
+.partner-card{display:flex;align-items:center;gap:13px;background:#fff;border-radius:15px;box-shadow:var(--shadow);padding:13px 14px;margin-bottom:10px}
+.partner-card .pc-logo{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;font-size:22px;font-weight:800}
+.partner-card .pc-txt{flex:1;min-width:0}
+.partner-card .pc-txt b{font-size:16px;display:block}
+.partner-card .pc-txt p{font-size:13px;color:var(--muted);margin-top:3px}
+.partner-card .pc-tag{font-size:12px;font-weight:800;color:var(--secondary);background:var(--secondary-soft);padding:4px 9px;border-radius:8px;white-space:nowrap}
+/* 地点无障碍设施提示 */
+.facility-note{font-size:13px;color:#206254;background:var(--secondary-soft);border-radius:10px;padding:8px 11px;margin-top:8px;line-height:1.5}
+/* 他人提案卡 */
+.other-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:15px 16px;margin-bottom:13px}
+.other-card .oc-head{display:flex;align-items:center;gap:10px}
+.other-card .oc-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+.other-card .oc-who{flex:1;min-width:0}
+.other-card .oc-who b{font-size:15px;display:block}
+.other-card .oc-who span{font-size:12px;color:var(--muted)}
+.other-card .oc-time{font-size:12px;color:var(--gold);flex:none}
+.other-card .oc-title{font-size:18px;font-weight:800;margin-top:12px;line-height:1.4}
+.other-card .oc-meta{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6;display:flex;flex-wrap:wrap;gap:5px 12px}
+.other-card .oc-meta span{display:inline-flex;align-items:center;gap:4px}
+.other-card .oc-meta svg{width:15px;height:15px;color:var(--primary)}
+.other-card .oc-foot{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid var(--border)}
+.vote-btn{flex:1;background:var(--primary);color:#fff;border:0;border-radius:12px;padding:11px;font-size:15px;font-weight:800;cursor:pointer;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px}
+.vote-btn svg{width:19px;height:19px}
+.vote-btn.voted{background:var(--secondary)}
+.vote-count{font-size:13px;color:var(--muted);white-space:nowrap;flex:none}
+.vote-count b{color:var(--primary);font-size:15px}
 </style>
 </head>
 <body>
-<div class="phone" id="phone">
+<div class="phone auth-mode" id="phone">
   <div class="statusbar">
     <span>9:41</span>
     <div class="sb-icons">
+      <button class="bell-btn" onclick="openNotifications()" aria-label="通知"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-dot"></span></button>
       <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M2 17h3v4H2zm5-4h3v8H7zm5-4h3v12h-3zm5-5h3v17h-3z"/></svg>
       <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0-5c-2.5 0-4.5 1.6-5.5 4h11c-1-2.4-3-4-5.5-4zm0-5C8 8 4.5 10.2 2.8 14h18.4C19.5 10.2 16 8 12 8z"/></svg>
       <svg viewBox="0 0 26 24" fill="currentColor" stroke="none"><rect x="1" y="6" width="20" height="12" rx="3"/><rect x="23" y="9" width="2.5" height="6" rx="1"/></svg>
     </div>
   </div>
 
-  <div class="proxy-banner" id="proxyBanner" style="display:none">
-    <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
-    <span>亲友代操作：李小明（儿子）正在协助您</span>
-    <button class="pb-close" onclick="toggleProxy()">退出</button>
-  </div>
-
   <div class="screens">
+    <!-- 起始页 -->
+    <section class="screen splash active" id="splash">
+      <div class="splash-inner">
+        <div class="splash-glow"></div>
+        <div class="splash-top">
+          <div class="splash-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3.5 2 8.5 2 12 0v-5"/></svg></div>
+          <div class="splash-eyebrow">南京 · 银发生活服务平台</div>
+          <div class="splash-title">银龄乐活</div>
+          <div class="splash-slogan">让每一段晚年，都热气腾腾</div>
+          <div class="splash-sub">找活动 · 约老友 · 享安全</div>
+        </div>
+        <div class="splash-btns">
+          <button class="btn-submit" onclick="goRegister()">注册账号 · 开始使用</button>
+          <button class="btn-ghost" onclick="loginExisting()">我已有账号，直接登录</button>
+          <div class="splash-badges">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>信息严格保密</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M4 7h16M4 17h16"/></svg>适老化设计</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>官方认证</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 注册页 -->
+    <section class="screen register" id="register">
+      <div class="reg-head"><div class="back" onclick="goSplash()">‹</div><b style="font-size:18px">注册账号</b></div>
+      <h1 class="reg-title">欢迎加入银龄乐活</h1>
+      <p class="reg-sub">只需简单几步，即可报名南京精彩活动。尽量点选，少打字。</p>
+
+      <div class="tip-card"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>注册信息用于活动报名与安全提醒。紧急联系人会在您报名、出行、遇险时收到通知，请如实填写。</p></div>
+
+      <div class="form-card">
+        <div class="fgroup"><label>您的称呼</label><input id="regName" placeholder="例如：周阿姨"></div>
+        <div class="frow">
+          <div class="fgroup"><label>年龄</label><select id="regAge"><option>60岁以下</option><option selected>60-69岁</option><option>70-79岁</option><option>80岁以上</option></select></div>
+          <div class="fgroup"><label>所在区</label><select id="regDistrict"><option>玄武区</option><option>鼓楼区</option><option>秦淮区</option><option>建邺区</option><option>其他区</option></select></div>
+        </div>
+        <div class="fgroup"><label>手机号码</label><input id="regPhone" type="tel" placeholder="用于接收活动与安全通知"></div>
+        <div class="fgroup"><label>紧急联系人（必填，安全第一）</label>
+          <div class="frow">
+            <input id="regEmerName" placeholder="联系人姓名">
+            <select id="regEmerRel"><option>子女</option><option>配偶</option><option>亲友</option><option>邻居</option></select>
+          </div>
+          <input id="regEmerPhone" type="tel" placeholder="联系人电话" style="margin-top:10px">
+        </div>
+        <div class="fgroup"><label>健康提示（可多选，便于安全照护）</label>
+          <div class="opt-grid" id="regHealth"></div>
+        </div>
+        <div class="reg-agree checked" id="regAgree" onclick="this.classList.toggle('checked')"><div class="cb-mark">✓</div><span>我已阅读并同意《用户协议》与《安全须知》，承诺如实填写健康与紧急联系人信息。</span></div>
+        <button class="btn-submit" onclick="doRegister()">完成注册，进入App</button>
+      </div>
+    </section>
+
     <!-- 首页 -->
-    <section class="screen active" id="home">
+    <section class="screen" id="home">
       <div class="hero-top">
-        <div class="greet"><h1>早上好，王阿姨</h1><p>南京今天也有精彩活动等您参加</p></div>
-        <div class="avatar">王</div>
+        <div class="greet"><h1>早上好，周阿姨</h1></div>
+        <div class="avatar">周</div>
       </div>
       <div class="weather-strip">
         <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        南京市玄武区 · 晴 22℃ · 适宜外出
+        晴 22℃ · 适宜外出
+      </div>
+      <div class="today-notice" id="todayNotice" onclick="openTodayNotice()" style="display:none">
+        <div class="tn-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <div class="tn-txt"><b>今日活动提醒</b><p id="todayNoticeText"></p></div>
+        <span class="tap-arrow">›</span>
       </div>
       <div class="safety-banner">
         <div class="sb-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <div class="sb-text"><b>今日安全提醒</b><p>午后有阵雨，外出请带伞、注意防滑。遇紧急情况请点右下角红色 SOS，家人和社区会立即收到通知。</p></div>
+        <div class="sb-text">
+          <b>今日安全提醒</b>
+          <p>午后有阵雨，注意带伞防滑</p>
+          <div class="safety-icons">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 7v2M12 11v2M5 12a7 7 0 0 0 14 0"/></svg>带伞</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-3a8 8 0 0 1 16 0v3M4 16v2M20 16v2"/></svg>防滑</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>遇险点SOS</span>
+          </div>
+        </div>
       </div>
       <div class="search">
         <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
         搜索活动、地点
-        <button class="voice" onclick="voiceSearch()">语音搜索</button>
+        <button class="voice" onclick="voiceSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>语音搜索</button>
       </div>
       <div class="hotwords" id="hotwords"></div>
       <div class="section-head"><h2>活动类别</h2><span class="more" onclick="toast('已展示全部类别')">全部 ›</span></div>
@@ -447,12 +664,17 @@ body{font-size:20px}
         <div class="map-label" style="left:26px;top:98px">玄武湖公园</div>
         <div class="map-label" style="left:270px;top:198px">鼓楼活动中心</div>
       </div>
-      <div class="seg">
-        <button class="active" data-seg="park" onclick="switchSeg('park',this)">附近公园</button>
-        <button data-seg="venue" onclick="switchSeg('venue',this)">活动地点</button>
+      <div class="sort-bar"><span>排序：</span>
+        <button class="sort-btn on" id="sortDist" onclick="setVenueSort('dist')">按距离最近</button>
+        <button class="sort-btn" id="sortFacility" onclick="setVenueSort('facility')">按设施齐全</button>
       </div>
+      <div class="group-title">附近公园</div>
+      <div id="parkList"></div>
+      <div class="group-title">活动地点</div>
       <div id="venueList"></div>
-      <div class="safe-note" style="margin-top:8px">
+      <div class="group-title">合作机构（可开展活动）</div>
+      <div id="partnerList"></div>
+      <div class="safe-note" style="margin-top:14px">
         <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span>安全提示：公园夜间部分区域照明较弱，建议结伴出行；场馆均设有无障碍通道与急救箱，可放心前往。</span>
       </div>
@@ -461,38 +683,51 @@ body{font-size:20px}
     <!-- 提案 -->
     <section class="screen" id="proposal">
       <h1 class="page-title">活动提案</h1>
-      <p class="page-sub">没找到心仪的活动？点选下面的选项告诉我们，我们来帮您组织</p>
-      <div class="tip-card">
-        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-        <p>提案提交后，社区工作人员会在 3 个工作日内审核。采纳后短信通知您，并可协助您完成报名与缴费。尽量点选，少打字。</p>
+      <p class="page-sub">没找到心仪的活动？告诉我们，或看看大家想参加什么</p>
+      <div class="subtabs">
+        <button class="active" data-ptab="mine" onclick="switchPTab('mine',this)">我的提案</button>
+        <button data-ptab="others" onclick="switchPTab('others',this)">他人提案</button>
       </div>
-      <div class="form-card">
-        <div class="fgroup"><label>活动名称（点选或自己填）</label>
-          <div class="opt-grid" id="pTemplates"></div>
-          <input id="pName" placeholder="也可自己输入名称" style="margin-top:11px">
+      <div id="proposalMine">
+        <div class="tip-card">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <p>提案提交后，社区工作人员会在 3 个工作日内审核。采纳后短信通知您，并可协助您完成报名与缴费。尽量点选，少打字。</p>
         </div>
-        <div class="fgroup"><label>活动类型</label><div class="opt-grid" id="pType"></div></div>
-        <div class="fgroup"><label>期望时间</label><div class="opt-grid" id="pTime"></div></div>
-        <div class="fgroup"><label>期望地点</label>
-          <select id="pLoc"><option>玄武湖公园</option><option>南京市老年大学</option><option>鼓楼区社区活动中心</option><option>夫子庙街道活动中心</option><option>南京博物院</option><option>莫愁湖公园</option><option>建邺区滨江公园</option></select>
+        <div class="form-card">
+          <div class="fgroup"><label>想参加的活动（点选）</label>
+            <div class="opt-grid" id="pTemplates"></div>
+            <input id="pNameOther" placeholder="选「其他」后，在这里填写您想参加的活动" style="margin-top:11px;display:none">
+          </div>
+          <div class="fgroup"><label>期望时间</label><div class="opt-grid" id="pTime"></div></div>
+          <div class="fgroup"><label>期望地点（合作单位）</label>
+            <div class="opt-grid" id="pLoc"></div>
+          </div>
+          <div class="fgroup"><label>无障碍需求（按所选地点实际设施提供）</label>
+            <div class="opt-grid" id="pSafe"></div>
+            <div class="facility-note" id="facilityNote">提示：请先选择地点，系统只显示该地点实际具备的设施选项。</div>
+          </div>
+          <button class="btn-submit" onclick="submitProposal()">提交提案</button>
         </div>
-        <div class="fgroup"><label>预计人数</label><div class="opt-grid" id="pNum"></div></div>
-        <div class="fgroup"><label>安全需求（可多选）</label><div class="opt-grid" id="pSafe"></div></div>
-        <div class="fgroup"><label>联系电话</label><input id="pPhone" type="tel" placeholder="用于审核结果通知"></div>
-        <button class="btn-submit" onclick="submitProposal()">提交提案</button>
+        <div class="section-head"><h2>我的提案</h2></div>
+        <div id="proposalList"></div>
       </div>
-      <div class="section-head"><h2>我的提案</h2></div>
-      <div id="proposalList"></div>
+      <div id="proposalOthers" style="display:none">
+        <div class="tip-card">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          <p>看看其他老朋友想参加的活动，投「想去/支持」的人数越多，平台越会优先组织。投票后我们会通知您。</p>
+        </div>
+        <div class="sort-bar" style="margin-bottom:6px"><span>排序：</span>
+          <button class="sort-btn on" id="sortVote" onclick="setProposalSort('hot')">最多支持</button>
+          <button class="sort-btn" id="sortTime" onclick="setProposalSort('new')">最新提案</button>
+        </div>
+        <div id="othersList"></div>
+      </div>
     </section>
 
     <!-- 报名 -->
     <section class="screen" id="signup">
-      <h1 class="page-title">报名与缴费</h1>
-      <p class="page-sub">查看报名状态，每一步办理进度都清清楚楚</p>
-      <div class="subtabs">
-        <button class="active" data-sub="mine" onclick="switchSub('mine',this)">我的报名</button>
-        <button data-sub="organizer" onclick="switchSub('organizer',this)">我是主办方</button>
-      </div>
+      <h1 class="page-title">我的报名</h1>
+      <p class="page-sub">查看报名状态、进行中的活动与已结束记录</p>
       <div id="subContent"></div>
     </section>
 
@@ -505,23 +740,19 @@ body{font-size:20px}
     <!-- 我的 -->
     <section class="screen" id="profile">
       <div class="profile-head">
-        <div class="big-avatar">王</div>
-        <div><b>王淑兰</b><p>68岁 · 南京市玄武区 · 已实名认证</p></div>
+        <div class="big-avatar">周</div>
+        <div><b>周淑兰</b><p>68岁 · 南京市玄武区 · 已实名认证</p></div>
       </div>
       <div class="list-card">
         <div class="list-item" onclick="toggleBigFont()">
           <div class="li-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></div>
           <div class="li-txt"><b>超大字体模式</b><p>字体已默认放大，可再切换超大</p></div><div class="toggle" id="fontToggle"></div>
         </div>
-        <div class="list-item" onclick="toggleProxy()">
-          <div class="li-ic green"><svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
-          <div class="li-txt"><b>亲友代操作</b><p>让家人帮您浏览与报名</p></div><div class="toggle" id="proxyToggle"></div>
-        </div>
       </div>
       <div class="section-head"><h2>我的亲友</h2><span class="more" onclick="toast('已发送添加邀请')">+ 添加</span></div>
       <div class="list-card">
-        <div class="family-member"><div class="fm-av">李</div><div class="fm-info"><b>李小明</b><p>儿子 · 已绑定代操作权限</p></div><span class="fm-tag">已授权</span></div>
-        <div class="family-member"><div class="fm-av">张</div><div class="fm-info"><b>张小雨</b><p>女儿 · 紧急联系人</p></div><span class="fm-tag">紧急联系人</span></div>
+        <div class="family-member"><div class="fm-av">李</div><div class="fm-info"><b>李小明</b><p>儿子 · 可协助报名与缴费</p></div><span class="fm-tag">家人</span></div>
+        <div class="family-member"><div class="fm-av">周</div><div class="fm-info"><b>周蕊蕊</b><p>女儿 · 紧急联系人</p></div><span class="fm-tag">紧急联系人</span></div>
       </div>
       <div class="section-head"><h2>安全中心</h2></div>
       <div class="list-card safety-center">
@@ -529,6 +760,12 @@ body{font-size:20px}
         <div class="list-item" onclick="toast('健康档案：高血压，日常用药已记录')"><div class="li-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><div class="li-txt"><b>我的健康档案</b><p>用药、过敏史、基础疾病</p></div><span class="li-val">›</span></div>
         <div class="list-item" onclick="toast('出行报备：已开启活动自动报备')"><div class="li-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14.01l-3-3"/></svg></div><div class="li-txt"><b>出行安全报备</b><p>活动行程自动同步给家人</p></div><span class="li-val">›</span></div>
         <div class="list-item" onclick="toast('安全提醒设置：短信+电话提醒已开启')"><div class="li-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><div class="li-txt"><b>安全提醒设置</b><p>天气、活动变更、缴费提醒</p></div><span class="li-val">›</span></div>
+      </div>
+      <div class="section-head"><h2>主办方服务</h2></div>
+      <div class="org-entry" onclick="openOrganizerEntry()">
+        <div class="oe-ic"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <div class="oe-txt"><b>主办方入驻</b><p>发布活动需上传资料并通过平台审核</p></div>
+        <span class="oe-arrow">›</span>
       </div>
       <p style="text-align:center;font-size:13px;color:#A9A29A;margin-top:24px">银龄乐活 v2.0 · 南京 · 守护每一段精彩晚年</p>
     </section>
@@ -575,7 +812,15 @@ const CATS=[
   {name:'旅游出行',ic:'travel',c:'#3B82C4'},
   {name:'社交聚会',ic:'people',c:'#E9A23B'}
 ];
-const HOT=['国画班','合唱团','太极晨练','健康讲座','玄武湖','免费活动','老年大学'];
+const HOT=[
+  {t:'国画班',ic:'cap',c:'#F26A3D'},
+  {t:'合唱团',ic:'music',c:'#9B6DD6'},
+  {t:'太极晨练',ic:'dumbbell',c:'#2E8B7A'},
+  {t:'健康讲座',ic:'health',c:'#E5484D'},
+  {t:'玄武湖',ic:'tree',c:'#3B8C5A'},
+  {t:'免费活动',ic:'shield',c:'#E9A23B'},
+  {t:'老年大学',ic:'cap',c:'#F26A3D'}
+];
 
 /* ========== 南京活动数据（18个，每类3个） ========== */
 const ACTIVITIES=[
@@ -697,30 +942,70 @@ const ACTIVITIES=[
    safe:'棋牌室配扶手椅与饮水机，限时休息提醒，避免久坐',timeKey:'week',distKey:'near',
    traffic:'地铁1号线鼓楼站3号口出，步行约7分钟',
    flow:['签到抽签','安全与限时提示','棋牌友谊赛','交流茶歇','签退报备'],
-   suit:'喜欢棋牌、想以牌会友的长者',bring:'带水杯，注意休息'}
+   suit:'喜欢棋牌、想以牌会友的长者',bring:'带水杯，注意休息'},
+  /* 手工陶艺 */
+  {id:19,src:'南京市老年大学',type:'老年大学',title:'陶艺手作体验课 · 拉坯上釉',time:'每周二 10:00-11:30',
+   loc:'南京市玄武区北京东路43号 南京市老年大学陶艺工作室',fee:'¥150/期',dist:'1.2km',ic:'cap',c:'#E07B39',
+   safe:'工作室配防滑地垫、围裙与洗手池，老师一对一指导',timeKey:'week',distKey:'near',
+   traffic:'地铁4号线鸡鸣寺站2号口出，步行约8分钟',
+   flow:['签到穿围裙','安全与工具说明','拉坯体验','上釉与作品登记','签退并同步家人'],
+   suit:'喜欢动手创作的长者',bring:'穿耐脏衣物，指甲剪短'}
 ];
+
+/* 活动真实照片（Unsplash 固定图，加载失败自动回退为渐变图标） */
+const PHOTOS={
+  1:'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=700&q=80',   // 国画
+  2:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&q=80',   // 手机课堂
+  3:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&q=80',   // 声乐
+  4:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80',   // 合唱
+  5:'https://images.unsplash.com/photo-1503095396549-807759245b35?w=700&q=80',   // 戏曲
+  6:'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=700&q=80',   // 书画展
+  7:'https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=700&q=80',   // 太极
+  8:'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=700&q=80',   // 徒步
+  9:'https://images.unsplash.com/photo-1547153760-18fc86324498?w=700&q=80',      // 广场舞
+  10:'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=80',  // 健康讲座
+  11:'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700&q=80',  // 中医
+  12:'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=700&q=80',  // 骨关节
+  13:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700&q=80',  // 玄武湖
+  14:'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=700&q=80',     // 夫子庙
+  15:'https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=700&q=80',  // 博物馆
+  16:'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700&q=80',  // 茶话会
+  17:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700&q=80',  // 读书会
+  18:'https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=700&q=80',  // 棋牌
+  19:'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=700&q=80'   // 陶艺
+};
+function photoOf(a){return PHOTOS[a.id]||''}
 
 const VENUES={
   park:[
-    {name:'玄武湖公园',ic:'tree',c:'#2E8B7A',tags:['无障碍通道','夜间照明','休息座椅','急救箱'],dist:'距您 1.5km · 步行约 18 分钟'},
-    {name:'莫愁湖公园',ic:'tree',c:'#3B8C5A',tags:['湖景步道','急救箱','卫生间','遮阳亭'],dist:'距您 3.2km · 骑行约 15 分钟'},
-    {name:'紫金山绿道',ic:'tree',c:'#2E8B7A',tags:['平缓步道','志愿服务站','直饮水','休息点'],dist:'距您 5.6km · 公交 20 分钟'}
+    {name:'玄武湖公园',ic:'tree',c:'#2E8B7A',km:1.5,photo:'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=400&q=80',tags:['无障碍通道','夜间照明','休息座椅','急救箱'],dist:'距您 1.5km · 步行约 18 分钟'},
+    {name:'莫愁湖公园',ic:'tree',c:'#3B8C5A',km:3.2,photo:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&q=80',tags:['湖景步道','急救箱','卫生间','遮阳亭'],dist:'距您 3.2km · 骑行约 15 分钟'},
+    {name:'紫金山绿道',ic:'tree',c:'#2E8B7A',km:5.6,photo:'https://images.unsplash.com/photo-1472396961693-142e6e269027?w=400&q=80',tags:['平缓步道','志愿服务站','直饮水','休息点'],dist:'距您 5.6km · 公交 20 分钟'}
   ],
   venue:[
-    {name:'南京市老年大学',ic:'cap',c:'#F26A3D',tags:['无障碍电梯','医务室','多功能厅'],dist:'距您 1.2km · 步行约 15 分钟'},
-    {name:'鼓楼区社区活动中心',ic:'building',c:'#9B6DD6',tags:['电梯','书画室','急救箱'],dist:'距您 1.4km · 步行约 17 分钟'},
-    {name:'南京博物院',ic:'building',c:'#3B82C4',tags:['轮椅借用','医疗点','无障碍展厅'],dist:'距您 1.9km · 步行约 22 分钟'}
+    {name:'南京市老年大学',ic:'cap',c:'#F26A3D',km:1.2,photo:'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80',tags:['无障碍电梯','医务室','多功能厅'],dist:'距您 1.2km · 步行约 15 分钟'},
+    {name:'鼓楼区社区活动中心',ic:'building',c:'#9B6DD6',km:1.4,photo:'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=400&q=80',tags:['电梯','书画室','急救箱'],dist:'距您 1.4km · 步行约 17 分钟'},
+    {name:'南京博物院',ic:'building',c:'#3B82C4',km:1.9,photo:'https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=400&q=80',tags:['轮椅借用','医疗点','无障碍展厅'],dist:'距您 1.9km · 步行约 22 分钟'}
   ]
 };
+let venueSort='dist';
 
 /* ========== 状态 ========== */
 let state={time:'all',dist:'all',type:'all',keyword:'',seg:'park',sub:'mine',proxy:false,bigFont:false};
-let proposals=[{name:'周末书法交流小组',type:'老年大学',time:'周末',safe:'无障碍通道、休息座椅',desc:'希望有老师和桌椅。'}];
-let form={pType:'老年大学',pTime:'周末',pNum:'6-10人',pSafe:[]};
+let proposals=[{name:'周末书法交流小组',time:'周末',loc:'南京市老年大学',safe:'无障碍电梯、休息座椅',status:'已采纳'}];
+let form={pTime:'周末',pLoc:'',pSafe:[],pName:'',isOther:false};
+/* 合作单位地点及其实际具备的无障碍设施 */
+const PARTNERS=[
+  {name:'南京市老年大学',facilities:['无障碍电梯','休息座椅','医务室','防滑地面']},
+  {name:'鼓楼区社区活动中心',facilities:['无障碍电梯','休息座椅','急救箱']},
+  {name:'玄武湖公园',facilities:['无障碍通道','休息座椅','卫生间']},
+  {name:'南京博物院',facilities:['轮椅借用','无障碍展厅','医疗点']},
+  {name:'夫子庙街道活动中心',facilities:['休息座椅','志愿引导','饮水点']}
+];
 let detailFrom='home';
 /* 全流程状态：已报名、已缴费、已开始、已评价、已入群 */
-let joined=new Set([4]);          // 已报名活动 id
-let paid=new Set([4]);            // 已缴费活动 id
+let joined=new Set([4,19]);       // 已报名活动 id（含陶艺手作体验课）
+let paid=new Set([4,19]);         // 已缴费活动 id
 let started=new Set();            // 已开始活动 id
 let rated=new Set();              // 已评价活动 id
 let inGroup=new Set();            // 已进活动群 id
@@ -749,7 +1034,7 @@ function renderCats(){
   document.getElementById('cats').innerHTML=CATS.map(c=>`<div class="cat" onclick="filterType('${c.name}')"><div class="cat-ic" style="background:${c.c}">${colorIcon(c.ic)}</div><span>${c.name}</span></div>`).join('');
 }
 function renderHot(){
-  document.getElementById('hotwords').innerHTML='<span style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark);font-weight:800">热门搜索</span>'+HOT.map(h=>`<span onclick="searchWord('${h}')">${h}</span>`).join('');
+  document.getElementById('hotwords').innerHTML='<span style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark);font-weight:800">热门搜索</span>'+HOT.map(h=>`<span onclick="searchWord('${h.t}')"><span class="hw-ic" style="background:${h.c}">${colorIcon(h.ic)}</span>${h.t}</span>`).join('');
 }
 function renderFilters(){
   const groups=[
@@ -769,6 +1054,7 @@ function renderActivities(){
   document.getElementById('activityList').innerHTML=list.length?list.map(a=>`
     <div class="act-card" onclick="openDetail(${a.id})">
       <div class="act-top" style="background:linear-gradient(135deg,${a.c},${shade(a.c,-25)})">
+        <img class="act-photo" src="${photoOf(a)}" alt="${a.title}" loading="lazy" onerror="this.style.display='none'">
         <span class="src">${a.src}</span>
         <div class="safety-dot" title="安全提示">${svg('shield')}</div>
         <div class="big-ic">${colorIcon(a.ic)}</div>
@@ -776,10 +1062,13 @@ function renderActivities(){
       <div class="act-body">
         <h3>${a.title}</h3>
         <div class="act-meta">
-          <div>${svg('clock')} ${a.time}</div>
-          <div>${svg('pin')} ${a.loc}</div>
+          <div class="meta-row"><div class="ml">${svg('clock')} <span>${a.time}</span></div></div>
+          <div class="meta-row" onclick="event.stopPropagation();openDetail(${a.id})"><div class="ml">${svg('pin')} <span>${a.loc}</span></div><span class="tap-arrow">›</span></div>
         </div>
-        <div class="safe-note" style="margin-top:12px">${svg('shield')}<span>${a.safe}</span></div>
+        <div class="safe-tags">
+          <span class="safe-tag">${svg('shield')}安全审核</span>
+          <span class="safe-tag">${svg('people')}志愿引导</span>
+        </div>
         <div class="act-foot">
           <span class="price ${a.fee.startsWith('免费')?'free':''}">${a.fee}</span>
           <button class="btn-join" onclick="event.stopPropagation();openJoin(${a.id})">一键报名</button>
@@ -787,57 +1076,162 @@ function renderActivities(){
       </div>
     </div>`).join(''):'<div class="empty">没有符合条件的活动<br>您可以到「提案」页点选想参加的活动</div>';
 }
-function renderVenues(){
-  document.getElementById('venueList').innerHTML=VENUES[state.seg].map(v=>`
+function sortedVenues(key){
+  let arr=[...VENUES[key]];
+  if(venueSort==='dist')arr.sort((a,b)=>a.km-b.km);
+  else arr.sort((a,b)=>b.tags.length-a.tags.length);
+  return arr;
+}
+function venueCard(v){return `
     <div class="venue">
-      <div class="v-thumb" style="background:${v.c}">${colorIcon(v.ic)}</div>
+      <img class="v-photo" src="${v.photo}" alt="${v.name}" onerror="this.style.display='none'">
       <div class="v-info"><h3>${v.name}</h3>
         <div class="v-tags">${v.tags.map(t=>`<span>${t}</span>`).join('')}</div>
-        <div class="v-dist">${svg('pin')} ${v.dist}</div>
+        <div class="v-dist">${svg('pin')} ${v.dist}<span class="tap-arrow">›</span></div>
       </div>
-    </div>`).join('');
+    </div>`}
+function renderVenues(){
+  document.getElementById('parkList').innerHTML=sortedVenues('park').map(venueCard).join('');
+  document.getElementById('venueList').innerHTML=sortedVenues('venue').map(venueCard).join('');
+  document.getElementById('partnerList').innerHTML=PARTNERS.map((p,i)=>`
+    <div class="partner-card"><div class="pc-logo" style="background:${['#F26A3D','#9B6DD6','#2E8B7A','#E9A23B','#E5484D'][i%5]}">${p.name.slice(0,1)}</div>
+      <div class="pc-txt"><b>${p.name}</b><p>可合作开展活动 · 设施：${p.facilities.slice(0,2).join('、')}</p></div>
+      <span class="pc-tag">合作中</span></div>`).join('');
+}
+function setVenueSort(mode){
+  venueSort=mode;
+  document.getElementById('sortDist').classList.toggle('on',mode==='dist');
+  document.getElementById('sortFacility').classList.toggle('on',mode==='facility');
+  renderVenues();
+  toast(mode==='dist'?'已按距离最近排序':'已按设施齐全排序');
 }
 function renderProposals(){
   document.getElementById('proposalList').innerHTML=proposals.map(p=>`
     <div class="proposal"><div class="p-top"><b>${p.name}</b><span class="p-status ${p.status==='已采纳'?'done':''}">${p.status}</span></div>
-    <p>${p.type} · ${p.time} · ${p.safe}<br>${p.desc}</p></div>`).join('');
+    <p>${p.time||'时间不限'} · ${p.loc||'地点待定'}<br>${p.safe?'无障碍：'+p.safe:''}${p.desc?'<br>'+p.desc:''}</p></div>`).join('');
 }
-function renderSub(){
-  if(state.sub==='mine'){
-    document.getElementById('subContent').innerHTML=`
-      <div class="myreg"><div class="mr-ic">${svg('music')}</div><div class="mr-info"><b>夫子庙社区合唱团</b><p>本周六 09:30 · 秦淮区瞻园路128号</p></div><span class="mr-status">已报名</span></div>
-      <div class="stepper">
-        <h3>缴费报名流程可视化</h3><p class="muted" style="font-size:14px;margin:5px 0 18px">以「水墨国画研修班」为例，每一步都可查询</p>
-        <div class="step done"><div class="s-num">✓</div><div class="s-body"><b>1. 浏览活动详情</b><p>查看详细地址、流程图与安全须知，系统同步安全提醒</p></div></div>
-        <div class="step done"><div class="s-num">✓</div><div class="s-body"><b>2. 填写报名信息</b><p>姓名、联系方式、健康信息（可由亲友代填）</p></div></div>
-        <div class="step done"><div class="s-num">✓</div><div class="s-body"><b>3. 在线缴费</b><p>微信或子女代付，费用透明，电子凭证留档</p></div></div>
-        <div class="step"><div class="s-num">4</div><div class="s-body"><b>4. 报名成功 · 进入活动群</b><p>缴费后自动进入活动群，可看群消息、群相册与安全签到</p></div></div>
-        <div class="step"><div class="s-num">5</div><div class="s-body"><b>5. 活动提醒与安全跟踪</b><p>活动前1天提醒，现场确认活动开始，结束后评价打分</p></div></div>
+
+/* ========== 他人提案（想去/支持投票） ========== */
+let othersProposals=[
+  {id:201,name:'周末戏曲欣赏会',who:'李爷爷',avatar:'李',color:'#9B6DD6',timeText:'2小时前',time:'周末',loc:'老门东戏台',safe:'无障碍座位',votes:26,voted:false},
+  {id:202,name:'玄武湖晨间健走团',who:'陈阿姨',avatar:'陈',color:'#2E8B7A',timeText:'5小时前',time:'每日清晨',loc:'玄武湖公园',safe:'无障碍通道、休息座椅',votes:18,voted:false},
+  {id:203,name:'智能手机防诈骗课堂',who:'周叔叔',avatar:'周',color:'#E5484D',timeText:'昨天',time:'工作日上午',loc:'鼓楼区社区活动中心',safe:'休息座椅、志愿引导',votes:41,voted:false},
+  {id:204,name:'南京博物院文博参观',who:'吴奶奶',avatar:'吴',color:'#E9A23B',timeText:'2天前',time:'工作日下午',loc:'南京博物院',safe:'轮椅借用、无障碍展厅',votes:12,voted:false}
+];
+let proposalSort='hot';
+function switchPTab(tab,el){
+  document.querySelectorAll('.subtabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active');
+  document.getElementById('proposalMine').style.display=tab==='mine'?'block':'none';
+  document.getElementById('proposalOthers').style.display=tab==='others'?'block':'none';
+  if(tab==='others')renderOthersList();
+}
+function setProposalSort(mode){
+  proposalSort=mode;
+  document.getElementById('sortVote').classList.toggle('on',mode==='hot');
+  document.getElementById('sortTime').classList.toggle('on',mode==='new');
+  renderOthersList();
+}
+function renderOthersList(){
+  let list=[...othersProposals];
+  if(proposalSort==='hot')list.sort((a,b)=>b.votes-a.votes);
+  else list.sort((a,b)=>b.id-a.id);
+  document.getElementById('othersList').innerHTML=list.map(p=>`
+    <div class="other-card">
+      <div class="oc-head">
+        <div class="oc-av" style="background:${p.color}">${p.avatar}</div>
+        <div class="oc-who"><b>${p.who}</b><span>发起的提案${p.mine?' · 我发起的':''}</span></div>
+        <div class="oc-time">${p.timeText}</div>
       </div>
-      <div class="pay-box"><div class="pb-l"><b>待缴费：水墨国画研修班</b><p>¥180 / 期 · 支持亲友代付</p></div><button onclick="openPay(1)">去缴费</button></div>`;
-  }else{
-    document.getElementById('subContent').innerHTML=`
-      <div class="tip-card"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>主办方发布活动后需平台审核。系统自动附加安全提醒模板，支持老年人一键报名与亲友代付。尽量点选，少打字。</p></div>
-      <div class="form-card">
-        <div class="fgroup"><label>活动名称（点选或自己填）</label>
-          <div class="opt-grid">${['书法交流班','合唱活动','健康讲座','健步走','茶话会'].map(t=>`<div class="opt" onclick="fillValue('oName','${t}',this)">${t}</div>`).join('')}</div>
-          <input id="oName" placeholder="也可自己输入名称" style="margin-top:11px">
-        </div>
-        <div class="frow">
-          <div class="fgroup"><label>活动类型</label><select id="oType"><option>老年大学</option><option>文艺娱乐</option><option>健身运动</option><option>健康讲座</option><option>旅游出行</option><option>社交聚会</option></select></div>
-          <div class="fgroup"><label>举办日期</label><input id="oDate" type="date"></div>
-        </div>
-        <div class="fgroup"><label>活动地点</label><select id="oLoc"><option>玄武湖公园</option><option>南京市老年大学</option><option>鼓楼区社区活动中心</option><option>南京博物院</option><option>秦淮区社区活动中心</option></select></div>
-        <div class="frow">
-          <div class="fgroup"><label>费用（元）</label><div class="opt-grid">${['免费','30','58','88','180'].map(t=>`<div class="opt" onclick="fillValue('oFee','${t==='免费'?'0':t}',this)">${t}</div>`).join('')}</div><input id="oFee" type="number" placeholder="也可输入金额" style="margin-top:11px"></div>
-          <div class="fgroup"><label>人数上限</label><select id="oCap"><option>20人</option><option>30人</option><option>50人</option><option>100人</option></select></div>
-        </div>
-        <div class="fgroup"><label>安全说明（必填，可点选）</label>
-          <div class="opt-grid" id="oSafeOpts">${['无障碍通道','医护在场','急救箱','防滑地面','休息座椅','志愿引导','意外保险'].map(t=>`<div class="opt green" onclick="this.classList.toggle('on')">${t}</div>`).join('')}</div>
-        </div>
-        <button class="btn-submit" onclick="publishActivity()">发布活动</button>
-      </div>`;
-  }
+      <div class="oc-title">${p.name}</div>
+      <div class="oc-meta">
+        <span>${svg('clock')}${p.time||'时间不限'}</span>
+        <span>${svg('pin')}${p.loc||'地点待定'}</span>
+        ${p.safe?`<span>${svg('shield')}${p.safe}</span>`:''}
+      </div>
+      <div class="oc-foot">
+        <button class="vote-btn ${p.voted?'voted':''}" onclick="voteProposal(${p.id})">
+          <svg viewBox="0 0 24 24" fill="${p.voted?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          ${p.voted?'✓ 已支持':'想去 / 支持'}
+        </button>
+        <span class="vote-count"><b>${p.votes}</b> 人支持</span>
+      </div>
+    </div>`).join('');
+}
+function voteProposal(id){
+  const p=othersProposals.find(x=>x.id===id);
+  if(!p)return;
+  if(p.voted){p.voted=false;p.votes--;toast('已取消支持')}
+  else{p.voted=true;p.votes++;toast('支持成功！已通知发起人 ✓');addNotification('支持成功','你支持的「'+p.name+'」已记录，进展会通知你。')}
+  renderOthersList();
+}
+
+/* ========== 通知（小铃铛） ========== */
+let notifications=[
+  {title:'提案审核通过',desc:'您提交的「周末书法交流」提案已通过，主办方将开始筹备。',time:'今天 09:20',color:'#2E8B7A',ic:'shield'},
+  {title:'活动即将开始',desc:'「太极养生晨练班」明天 07:00 开始，请提前做好准备。',time:'昨天 18:00',color:'#F26A3D',ic:'clock'}
+];
+function addNotification(title,desc){
+  notifications.unshift({title,desc,time:'刚刚',color:'#9B6DD6',ic:'people'});
+}
+function openNotifications(){
+  const list=notifications.length?notifications.map(n=>`
+    <div class="notif-item"><div class="ni-ic" style="background:${n.color}">${colorIcon(n.ic)}</div>
+      <div><b>${n.title}</b><p>${n.desc}</p><span class="ni-time">${n.time}</span></div></div>`).join(''):'<div class="empty">暂无通知</div>';
+  openSheet(`<div class="sh-head"><h2>消息通知</h2><button class="sh-close" onclick="closeSheet()">×</button></div>${list}
+    <button class="btn-ghost" style="margin-top:8px" onclick="closeSheet();notifications=[];toast('已清空通知')">清空全部通知</button>`);
+}
+/* 首页今日活动通知：有今天的活动就显示 */
+let todayActivities=[];
+function renderTodayNotice(){
+  const el=document.getElementById('todayNotice');
+  todayActivities=ACTIVITIES.filter(a=>a.timeKey==='today');
+  if(!todayActivities.length){el.style.display='none';return}
+  el.style.display='flex';
+  const a=todayActivities[0];
+  document.getElementById('todayNoticeText').textContent=`「${a.title}」今天 ${a.time.replace(/^每日\s*/,'')} 在${a.loc.split(' ')[0]}举行，点此查看`;
+}
+function openTodayNotice(){
+  if(!todayActivities.length){toast('今天暂无活动');return}
+  openDetail(todayActivities[0].id);
+}
+/* 已结束活动记录（可评价） */
+const endedActivities=[
+  {id:101,title:'水墨国画研修班',time:'10月12日 已结束',loc:'南京市老年大学',ic:'cap',c:'#F26A3D',photo:'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=700&q=80'},
+  {id:102,title:'太极养生晨练班',time:'10月10日 已结束',loc:'玄武湖公园东门',ic:'dumbbell',c:'#2E8B7A',photo:'https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=700&q=80'},
+  {id:103,title:'夫子庙秦淮河文化游',time:'10月8日 已结束',loc:'夫子庙景区',ic:'travel',c:'#3B82C4',photo:'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=700&q=80'},
+  {id:104,title:'陶艺手作体验课',time:'10月5日 已结束',loc:'南京市老年大学陶艺室',ic:'cap',c:'#E07B39',photo:'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=700&q=80'}
+];
+function findActivity(id){return ACTIVITIES.concat(endedActivities).find(x=>x.id===id)}
+
+function renderSub(){
+  const ongoing=[...joined].filter(id=>!endedActivities.some(e=>e.id===id));
+  const ongoingHtml=ongoing.length?ongoing.map(id=>{
+    const a=findActivity(id);if(!a)return '';
+    return `<div class="myreg"><div class="mr-ic">${svg(a.ic)}</div><div class="mr-info"><b>${a.title}</b><p>${a.time} · ${a.loc}</p></div><span class="mr-status">${paid.has(id)?'已报名':'待缴费'}</span></div>`;
+  }).join(''):'';
+  const endedHtml=endedActivities.map(e=>`
+    <div class="ended-card">
+      <img class="ended-photo" src="${e.photo}" alt="${e.title}" onerror="this.style.display='none'">
+      <div class="ended-body">
+        <div class="ended-top"><b>${e.title}</b><span class="ended-tag">已结束</span></div>
+        <p>${e.time} · ${e.loc}</p>
+        <button class="ended-eval ${rated.has(e.id)?'done':''}" onclick="openEvaluate(${e.id})">${rated.has(e.id)?'✓ 已评价，查看':'去评价 · 选项+贴图'}</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('subContent').innerHTML=`
+    <div class="section-head" style="margin-top:4px"><h2>进行中的报名</h2></div>
+    ${ongoingHtml||'<div class="empty" style="padding:18px">暂无进行中的报名</div>'}
+    <div class="pay-box"><div class="pb-l"><b>待缴费：水墨国画研修班</b><p>¥180 / 期 · 支付安全便捷</p></div><button onclick="openPay(1)">去缴费</button></div>
+    <div class="section-head" style="margin-top:18px"><h2>报名缴费流程</h2></div>
+    <div class="quick-steps">
+      <div class="qs"><div class="qs-ic">${svg('shield')}</div><b>看详情</b></div>
+      <div class="qs"><div class="qs-ic">${svg('people')}</div><b>填信息</b></div>
+      <div class="qs"><div class="qs-ic">${svg('health')}</div><b>在线缴费</b></div>
+      <div class="qs"><div class="qs-ic">${svg('people')}</div><b>进活动群</b></div>
+      <div class="qs"><div class="qs-ic">${svg('cap')}</div><b>结束评价</b></div>
+    </div>
+    <div class="section-head"><h2>已结束活动记录</h2></div>
+    ${endedHtml}`;
 }
 
 /* ========== 详情 ========== */
@@ -850,6 +1244,7 @@ function openDetail(id){
   document.getElementById('detail').scrollTop=0;
   document.getElementById('detailContent').innerHTML=`
     <div class="detail-cover" style="background:linear-gradient(135deg,${a.c},${shade(a.c,-25)})">
+      <img class="detail-photo" src="${photoOf(a)}" alt="${a.title}" onerror="this.style.display='none'">
       <span class="badge">${a.src}</span>${colorIcon(a.ic)}
     </div>
     <h2 class="detail-title">${a.title}</h2>
@@ -892,13 +1287,12 @@ function openDetail(id){
       ${a.flow.map((f,i)=>`<div class="flow-step"><div class="fnum">${i+1}</div><div class="fbody"><b>${f}</b><p>${['工作人员核对报名信息','讲解当日安全与注意事项','在志愿者引导下有序进行','茶歇交流与工作人员答疑','签退并同步家人行程结束'][i]}</p>${(i===1||i===4)?`<span class="safe-mini">${svg('shield')}安全环节</span>`:''}</div></div>`).join('')}
       <div class="flow-extra">
         <div class="fe-title">${svg('clock')}活动开始</div>
-        <div class="fe-desc" id="startDesc_${a.id}">${started.has(a.id)?'活动已开始，祝您玩得开心！':'到达现场后点此确认开始，家人将收到通知。'}</div>
-        <button id="startBtn_${a.id}" class="${started.has(a.id)?'done':''}" onclick="startActivity(${a.id})">${started.has(a.id)?'✓ 活动已开始':'确认活动开始'}</button>
+        <div class="fe-desc">活动将在开始时自动签到并通知家人，无需手动操作，请按时到场。</div>
+        <div class="auto-badge">✓ 已开启自动开始</div>
       </div>
       <div class="flow-extra" style="background:var(--secondary-soft)">
         <div class="fe-title" style="color:#206254">${svg('shield')}活动结束评价</div>
-        <div class="fe-desc" style="color:#206254">活动结束后，给本次活动和照片打个分吧。</div>
-        <button id="evalBtn_${a.id}" class="${rated.has(a.id)?'done':''}" onclick="openEvaluate(${a.id})">${rated.has(a.id)?'✓ 已评价，查看':'去评价 · 选项+贴图'}</button>
+        <div class="fe-desc" style="color:#206254">活动结束后，可在「报名」页给我的报名中评价并贴图。</div>
       </div>
     </div>
 
@@ -938,14 +1332,14 @@ function openJoin(id){
   activeJoinId=id;
   openSheet(`<div class="sh-head"><h2>一键报名</h2><button class="sh-close" onclick="closeSheet()">×</button></div>
     <div class="act-mini"><div class="am-ic" style="background:${a.c}">${colorIcon(a.ic)}</div><div><b>${a.title}</b><p>${a.time}<br>${a.loc}</p></div></div>
-    <div class="field-row"><span>报名人</span><span>王淑兰（本人）</span></div>
+    <div class="field-row"><span>报名人</span><span>周淑兰（本人）</span></div>
     <div class="field-row"><span>联系方式</span><span>138****0000</span></div>
     <div class="field-row"><span>费用</span><span>${a.fee}</span></div>
-    <div class="field-row"><span>出行报备</span><span>将同步给女儿张小雨</span></div>
+    <div class="field-row"><span>出行报备</span><span>将同步给女儿周蕊蕊</span></div>
     <div class="field-row"><span>安全须知</span><span style="text-align:left">${a.safe}</span></div>
     <div class="check-box checked" id="safeCheck" onclick="this.classList.toggle('checked')"><div class="cb-mark">✓</div><span>我已阅读《安全须知》并了解活动流程，活动中注意身体状况，必要时及时求助。</span></div>
     <button class="btn-submit" onclick="confirmJoin()">确认报名</button>
-    <p class="muted" style="text-align:center;font-size:13px;margin-top:12px">需要家人协助？可在「我的」开启亲友代操作</p>`);
+    <p class="muted" style="text-align:center;font-size:13px;margin-top:12px">报名后将自动通知您的紧急联系人</p>`);
 }
 function confirmJoin(){
   const a=ACTIVITIES.find(x=>x.id===activeJoinId);
@@ -962,8 +1356,8 @@ function openPay(id){
   openSheet(`<div class="sh-head"><h2>确认缴费</h2><button class="sh-close" onclick="closeSheet()">×</button></div>
     <div class="field-row"><span>项目</span><span>${a.title}</span></div>
     <div class="field-row"><span>金额</span><span style="color:var(--primary)">¥${amount||'0'}.00</span></div>
-    <div class="field-row"><span>支付方式</span><span>微信 / 亲友代付</span></div>
-    <div class="safe-note" style="margin-top:16px">${svg('shield')}<span>缴费凭证将留存，费用透明可查。如需帮助，家人可通过代操作模式协助支付。</span></div>
+    <div class="field-row"><span>支付方式</span><span>微信支付 / 支付宝</span></div>
+    <div class="safe-note" style="margin-top:16px">${svg('shield')}<span>缴费凭证将留存，费用透明可查，支付安全有保障。</span></div>
     <button class="btn-submit" style="margin-top:18px" onclick="payDone(${a.id})">确认支付 ¥${amount||'0'}</button>`);
 }
 function payDone(id){
@@ -1015,7 +1409,7 @@ function startActivity(id){
 let evalState={id:null,star:0,tags:new Set(),photos:[]};
 function openEvaluate(id){
   evalState={id,star:5,tags:new Set(),photos:[]};
-  const a=ACTIVITIES.find(x=>x.id===id);
+  const a=findActivity(id);
   const tags=['组织有序','收获很大','安全放心','交到朋友','场地舒适','讲解耐心','值得推荐'];
   const photoColors=['#F2A07B','#9B6DD6','#2E8B7A','#3B82C4'];
   openSheet(`<div class="sh-head"><h2>活动结束评价</h2><button class="sh-close" onclick="closeSheet()">×</button></div>
@@ -1052,34 +1446,60 @@ function submitEvaluate(){
   const id=evalState.id;
   rated.add(id);
   closeSheet();
-  const b=document.getElementById('evalBtn_'+id);
-  if(b){b.textContent='✓ 已评价，查看';b.classList.add('done')}
+  renderSub();
   toast('评价已提交：'+evalState.star+'星 · '+evalState.tags.size+'项标签 · '+evalState.photos.length+'张照片 ✓');
 }
 
-/* 提案：选项式（少打字） */
+/* 提案：选项式（少打字），不填类型/人数/电话 */
 function renderProposalForm(){
-  const templates=['周末书法交流','合唱团活动','太极晨练班','健康讲座','玄武湖健步走','茶话会联谊'];
-  document.getElementById('pTemplates').innerHTML=templates.map(t=>`<div class="opt" onclick="pickTemplate('${t}',this)">${t}</div>`).join('');
-  document.getElementById('pType').innerHTML=CATS.map(c=>`<div class="opt ${form.pType===c.name?'on':''}" onclick="pickOpt('pType','${c.name}',this)">${c.name}</div>`).join('');
+  const templates=['周末书法交流','合唱团活动','太极晨练班','健康讲座','玄武湖健步走','茶话会联谊','其他（自己填）'];
+  document.getElementById('pTemplates').innerHTML=templates.map(t=>`<div class="opt ${form.pName===t&&t!=='其他（自己填）'?'on':''}" onclick="pickTemplate('${t}',this)">${t}</div>`).join('');
   document.getElementById('pTime').innerHTML=['工作日上午','工作日下午','周末','每日清晨','不限'].map(t=>`<div class="opt ${form.pTime===t?'on':''}" onclick="pickOpt('pTime','${t}',this)">${t}</div>`).join('');
-  document.getElementById('pNum').innerHTML=['5人以下','6-10人','11-20人','20人以上'].map(t=>`<div class="opt ${form.pNum===t?'on':''}" onclick="pickOpt('pNum','${t}',this)">${t}</div>`).join('');
-  document.getElementById('pSafe').innerHTML=['无障碍通道','休息座椅','医护在场','防滑地面','无障碍卫生间','志愿引导'].map(t=>`<div class="opt green ${form.pSafe.includes(t)?'on':''}" onclick="toggleSafe('${t}',this)">${t}</div>`).join('');
+  document.getElementById('pLoc').innerHTML=PARTNERS.map(p=>`<div class="opt ${form.pLoc===p.name?'on':''}" onclick="pickLoc('${p.name}',this)">${p.name}</div>`).join('');
+  renderFacilities();
 }
-function pickTemplate(t,el){document.getElementById('pName').value=t;el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));el.classList.add('on')}
+function pickTemplate(t,el){
+  el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));el.classList.add('on');
+  const inp=document.getElementById('pNameOther');
+  if(t==='其他（自己填）'){form.pName='';form.isOther=true;inp.style.display='block';inp.focus()}
+  else{form.pName=t;form.isOther=false;inp.style.display='none';inp.value=''}
+}
 function pickOpt(k,v,el){form[k]=v;el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));el.classList.add('on')}
+function pickLoc(name,el){
+  form.pLoc=name;form.pSafe=[];
+  el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));el.classList.add('on');
+  renderFacilities();
+}
+function renderFacilities(){
+  const p=PARTNERS.find(x=>x.name===form.pLoc);
+  const note=document.getElementById('facilityNote');
+  if(!p){
+    document.getElementById('pSafe').innerHTML='<div class="muted" style="font-size:14px;padding:8px 0">请先选择地点</div>';
+    note.textContent='提示：请先选择地点，系统只显示该地点实际具备的设施选项。';
+    return;
+  }
+  document.getElementById('pSafe').innerHTML=p.facilities.map(f=>`<div class="opt green" onclick="toggleSafe('${f}',this)">${f}</div>`).join('');
+  note.textContent='已按「'+p.name+'」实际设施筛选，仅可勾选该地点具备的选项。';
+}
 function toggleSafe(t,el){const i=form.pSafe.indexOf(t);if(i>=0)form.pSafe.splice(i,1);else form.pSafe.push(t);el.classList.toggle('on')}
 function submitProposal(){
-  const name=document.getElementById('pName').value.trim();
-  if(!name){toast('请先点选一个活动名称');return}
-  proposals.unshift({name,type:form.pType,time:form.pTime,safe:form.pSafe.length?form.pSafe.join('、'):'无障碍通道',desc:'联系方式：'+(document.getElementById('pPhone').value||'未填写')});
-  document.getElementById('pName').value='';document.getElementById('pPhone').value='';
-  document.querySelectorAll('#pTemplates .opt,#pSafe .opt').forEach(o=>o.classList.remove('on'));form.pSafe=[];
-  renderProposals();toast('提案已提交，3个工作日内审核 ✓');
+  let name=form.pName;
+  if(form.isOther)name=document.getElementById('pNameOther').value.trim();
+  if(!name){toast(form.isOther?'请填写您想参加的活动':'请先点选想参加的活动');return}
+  if(!form.pLoc){toast('请选择期望地点');return}
+  proposals.unshift({name,time:form.pTime,loc:form.pLoc,safe:form.pSafe.length?form.pSafe.join('、'):'按地点实际设施安排',desc:'人数与预算由主办方根据情况决定'});
+  /* 同步到他人提案池，让大家也能看到并支持 */
+  othersProposals.unshift({id:Date.now(),name,who:'周阿姨',avatar:'周',color:'#F26A3D',timeText:'刚刚',time:form.pTime,loc:form.pLoc,safe:form.pSafe.length?form.pSafe.join('、'):'',votes:0,voted:false,mine:true});
+  form.pName='';form.pLoc='';form.pSafe=[];form.isOther=false;
+  document.getElementById('pNameOther').value='';document.getElementById('pNameOther').style.display='none';
+  renderProposalForm();renderProposals();renderOthersList();
+  addNotification('提案已提交','社区工作人员将在3个工作日内审核，结果会通知您。');
+  toast('提案已提交，3个工作日内审核 ✓');
 }
 function publishActivity(){
   const name=document.getElementById('oName').value.trim();
   const safeOpts=[...document.querySelectorAll('#oSafeOpts .opt.on')].map(o=>o.textContent);
+  if(orgDocs.size<3){toast('请先上传全部3项资质资料');return}
   if(!name){toast('请先点选或填写活动名称');return}
   if(!safeOpts.length){toast('请至少点选一项安全说明');return}
   ACTIVITIES.unshift({id:Date.now(),src:'主办方发布',type:document.getElementById('oType').value,title:name,
@@ -1091,14 +1511,51 @@ function publishActivity(){
     suit:'活动详情以审核通过后公布为准',bring:'带水杯，穿舒适鞋'});
   document.getElementById('oName').value='';document.getElementById('oFee').value='';
   document.querySelectorAll('#oSafeOpts .opt').forEach(o=>o.classList.remove('on'));
-  renderActivities();toast('活动已发布，等待平台审核 ✓');
+  closeSheet();renderActivities();toast('资料与活动已提交，等待平台审核 ✓');
 }
 
-function toggleProxy(){
-  state.proxy=!state.proxy;
-  document.getElementById('proxyBanner').style.display=state.proxy?'flex':'none';
-  document.getElementById('proxyToggle').classList.toggle('on',state.proxy);
-  toast(state.proxy?'已开启亲友代操作模式':'已退出亲友代操作模式');
+/* 主办方入驻：上传资料 + 审核内容 + 发布活动 */
+let orgDocs=new Set();
+function openOrganizerEntry(){
+  orgDocs=new Set();
+  openSheet(`<div class="sh-head"><h2>主办方入驻</h2><button class="sh-close" onclick="closeSheet()">×</button></div>
+    <div class="tip-card"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>主办方需上传相关资料并通过平台审核，方可发布活动。资料仅用于资质核验，严格保密。</p></div>
+    <div style="font-size:16px;font-weight:800;margin:16px 0 10px">第一步：上传资质资料</div>
+    <div class="upload-item" id="doc1" onclick="uploadDoc('营业执照/机构证明','doc1')"><div class="ui-ic">${svg('building')}</div><b>营业执照 / 机构证明</b><span>点击上传照片或文件</span></div>
+    <div class="upload-item" id="doc2" onclick="uploadDoc('经办人身份证','doc2')"><div class="ui-ic">${svg('people')}</div><b>经办人身份证</b><span>点击上传，信息严格保密</span></div>
+    <div class="upload-item" id="doc3" onclick="uploadDoc('活动安全方案','doc3')"><div class="ui-ic">${svg('shield')}</div><b>活动安全方案</b><span>含应急预案与医护配置</span></div>
+    <div class="audit-box"><b>审核内容</b>
+      <ol><li>主体资质真实性核验</li><li>活动安全方案与应急预案评估</li><li>场地无障碍与医护配置审查</li><li>审核通过后活动才可对外发布</li></ol>
+    </div>
+    <div style="font-size:16px;font-weight:800;margin:16px 0 10px">第二步：发布活动（审核通过后生效）</div>
+    <div class="form-card" style="box-shadow:none;padding:0">
+      <div class="fgroup"><label>活动名称（点选或自己填）</label>
+        <div class="opt-grid">${['书法交流班','合唱活动','健康讲座','健步走','茶话会'].map(t=>`<div class="opt" onclick="fillValue('oName','${t}',this)">${t}</div>`).join('')}</div>
+        <input id="oName" placeholder="也可自己输入名称" style="margin-top:11px">
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>活动类型</label><select id="oType"><option>老年大学</option><option>文艺娱乐</option><option>健身运动</option><option>健康讲座</option><option>旅游出行</option><option>社交聚会</option></select></div>
+        <div class="fgroup"><label>举办日期</label><input id="oDate" type="date"></div>
+      </div>
+      <div class="fgroup"><label>活动地点</label><select id="oLoc"><option>玄武湖公园</option><option>南京市老年大学</option><option>鼓楼区社区活动中心</option><option>南京博物院</option><option>秦淮区社区活动中心</option></select></div>
+      <div class="frow">
+        <div class="fgroup"><label>费用（元）</label><div class="opt-grid">${['免费','30','58','88','180'].map(t=>`<div class="opt" onclick="fillValue('oFee','${t==='免费'?'0':t}',this)">${t}</div>`).join('')}</div><input id="oFee" type="number" placeholder="也可输入金额" style="margin-top:11px"></div>
+        <div class="fgroup"><label>人数上限</label><select id="oCap"><option>20人</option><option>30人</option><option>50人</option><option>100人</option></select></div>
+      </div>
+      <div class="fgroup"><label>安全说明（必填，可点选）</label>
+        <div class="opt-grid" id="oSafeOpts">${['无障碍通道','医护在场','急救箱','防滑地面','休息座椅','志愿引导','意外保险'].map(t=>`<div class="opt green" onclick="this.classList.toggle('on')">${t}</div>`).join('')}</div>
+      </div>
+    </div>
+    <button class="btn-submit" style="margin-top:16px" onclick="publishActivity()">提交审核</button>`);
+}
+function uploadDoc(label,id){
+  orgDocs.add(label);
+  const el=document.getElementById(id);
+  el.classList.add('uploaded');
+  el.querySelector('.ui-ic').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>';
+  el.querySelector('b').textContent=label+' ✓ 已上传';
+  el.querySelector('span').textContent='点击可重新上传';
+  toast(label+' 上传成功（演示）');
 }
 function toggleBigFont(){
   state.bigFont=!state.bigFont;
@@ -1110,14 +1567,53 @@ function openSOS(){
   openSheet(`<div class="sos-sheet"><div class="sh-head"><h2 style="color:var(--danger)">紧急求助 SOS</h2><button class="sh-close" onclick="closeSheet()">×</button></div>
     <div class="sos-big"><div class="sos-ring">SOS</div><p>如遇突发情况，我们将立即通知您的紧急联系人<br>并同步位置给社区工作人员</p></div>
     <div class="field-row"><span>当前位置</span><span>南京市玄武区丹凤街 · 已定位</span></div>
-    <div class="field-row"><span>紧急联系人</span><span>张小雨（女儿）</span></div>
+    <div class="field-row"><span>紧急联系人</span><span>周蕊蕊（女儿）</span></div>
     <div class="field-row"><span>健康档案</span><span>高血压 · 已记录</span></div>
-    <div class="sos-actions"><button class="call" onclick="closeSheet();toast('正在呼叫女儿 张小雨…')">呼叫家人</button><button class="contact" onclick="closeSheet();toast('位置已发送给社区工作人员 ✓')">通知社区</button></div>
+    <div class="sos-actions"><button class="call" onclick="closeSheet();toast('正在呼叫女儿 周蕊蕊…')">呼叫家人</button><button class="contact" onclick="closeSheet();toast('位置已发送给社区工作人员 ✓')">通知社区</button></div>
   </div>`);
 }
 
+/* ========== 起始页 / 注册页 ========== */
+let regHealth=new Set();
+function renderRegHealth(){
+  const opts=['高血压','糖尿病','冠心病','脑卒中史','哮喘','慢阻肺','关节炎','骨质疏松','腰椎颈椎病','视力不佳','听力不佳','癫痫','肾病','肝病','恶性肿瘤史','精神类疾病','过敏体质','无特殊疾病'];
+  document.getElementById('regHealth').innerHTML=opts.map(t=>`<div class="opt green ${regHealth.has(t)?'on':''}" onclick="pickRegHealth('${t}',this)">${t}</div>`).join('');
+}
+function pickRegHealth(t,el){
+  if(t==='无特殊疾病'){regHealth.clear();regHealth.add(t);document.querySelectorAll('#regHealth .opt').forEach(o=>o.classList.remove('on'));el.classList.add('on');return}
+  regHealth.delete('无特殊疾病');
+  if(regHealth.has(t)){regHealth.delete(t);el.classList.remove('on')}else{regHealth.add(t);el.classList.add('on')}
+  const none=[...document.querySelectorAll('#regHealth .opt')].find(o=>o.textContent==='无特殊疾病');if(none)none.classList.remove('on');
+}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).scrollTop=0;
+}
+function goRegister(){renderRegHealth();showScreen('register')}
+function goSplash(){showScreen('splash')}
+function loginExisting(){enterApp('周阿姨','周蕊蕊','女儿')}
+function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const phone=document.getElementById('regPhone').value.trim();
+  const emer=document.getElementById('regEmerName').value.trim();
+  const emerPhone=document.getElementById('regEmerPhone').value.trim();
+  if(!name){toast('请填写您的称呼');return}
+  if(!phone){toast('请填写手机号码');return}
+  if(!emer||!emerPhone){toast('请填写紧急联系人姓名和电话');return}
+  if(!document.getElementById('regAgree').classList.contains('checked')){toast('请先阅读并同意安全须知');return}
+  enterApp(name,emer,document.getElementById('regEmerRel').value);
+}
+function enterApp(name,emer,rel){
+  document.getElementById('phone').classList.remove('auth-mode');
+  showScreen('home');
+  document.querySelector('.greet h1').textContent='早上好，'+name;
+  document.querySelector('.avatar').textContent=name.slice(0,1);
+  toast('注册成功！欢迎来到银龄乐活 ✓');
+}
+
 /* 初始化 */
-renderCats();renderHot();renderFilters();renderActivities();renderVenues();renderProposals();renderSub();renderProposalForm();
+renderRegHealth();renderCats();renderHot();renderFilters();renderActivities();renderTodayNotice();renderVenues();renderProposals();renderOthersList();renderSub();renderProposalForm();
 </script>
 </body>
 </html>
